@@ -1,4 +1,4 @@
-module main {
+module bd.clent.app {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
@@ -6,7 +6,10 @@ module main {
     requires com.zaxxer.hikari;
     requires org.apache.poi.ooxml;
     requires io.github.cdimascio.dotenv.java;
+    requires jdk.jshell;
     // requires org.apache.poi.poi;
 
+    opens bd.client.app to javafx.fxml;
     opens bd.client.app.ui to javafx.fxml;
+    exports bd.client.app;
 }
