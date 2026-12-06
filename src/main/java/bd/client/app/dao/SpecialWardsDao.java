@@ -1,5 +1,5 @@
 package bd.client.app.dao;
 
-public class DiagnosisDao {
+public class SpecialWardsDao {
     private TableDataDao tableDataDao;
 }
