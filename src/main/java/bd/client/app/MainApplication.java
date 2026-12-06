@@ -21,7 +21,7 @@ public class MainApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("auth-page.fxml"));
         fxmlLoader.setControllerFactory(cl -> new AuthController(this));
         stage.setTitle("Hospital Database: Login");
-        stage.setScene(new Scene(fxmlLoader.load(), 400, 400));
+        stage.setScene(new Scene(fxmlLoader.load(), 400, 350));
         stage.show();
     }
 
@@ -46,7 +46,7 @@ public class MainApplication extends Application {
                 }
                 return null;
             });
-            stage.setScene(new Scene(loader.load(), 900, 750));
+            stage.setScene(new Scene(loader.load(), 800, 600));
             stage.setTitle("Hospital Database");
         } catch (IOException e) {
             throw new IllegalStateException("Main page load error", e);

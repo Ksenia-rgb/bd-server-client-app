@@ -24,7 +24,8 @@
         <RowConstraints vgrow="NEVER"/>
     </rowConstraints>
 
-    <HBox GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="12" alignment="CENTER" styleClass="app-header">
+    <HBox GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="12"
+          alignment="CENTER" styleClass="app-header">
         <ImageView fitWidth="28" fitHeight="28">
             <Image url="@images/logo.png" requestedWidth="56" requestedHeight="56"/>
         </ImageView>
@@ -33,15 +34,16 @@
 
         <Region HBox.hgrow="ALWAYS"/>
 
-        <Label fx:id="lblUser" text="User" styleClass="user-name"/>
-        <Label fx:id="lblRole" text="Role" styleClass="user-role"/>
+        <Label fx:id="lblUser" text="User" alignment="CENTER" styleClass="user-name"/>
+        <Label fx:id="lblRole" text="Role" alignment="CENTER" styleClass="user-role"/>
     </HBox>
 
     <!-- Left columns: tables switcher -->
     <VBox fx:id="tablesSwitcher" GridPane.rowIndex="2" GridPane.columnIndex="0" spacing="8"/>
 
     <!-- Row 1: actions toolbar -->
-    <HBox GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="6" alignment="CENTER_LEFT" styleClass="actions-toolbar">
+    <HBox GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="6"
+          alignment="CENTER_LEFT" styleClass="actions-toolbar">
         <HBox spacing="4" alignment="BOTTOM_LEFT">
             <Label text="Table:"/>
             <Label fx:id="lblTableName" text="-"/>
@@ -70,7 +72,8 @@
     </HBox>
 
     <!-- Row 2: table -->
-    <TableView fx:id="tableView" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+    <TableView fx:id="tableView" GridPane.rowIndex="2" GridPane.columnIndex="1"
+               GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
         <placeholder>
             <VBox alignment="CENTER" spacing="8">
                 <Label text="Select the table" styleClass="placeholder-title"/>
@@ -92,7 +95,8 @@
     </HBox>
 
     <!-- Row 4: DB status -->
-    <HBox GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="4" alignment="CENTER_LEFT" styleClass="status-bar">
+    <HBox GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="4"
+          alignment="CENTER_LEFT" styleClass="status-bar">
         <Label text="DB: PostgreSQL"/>
         <Label text="connected" styleClass="status-ok"/>
     </HBox>

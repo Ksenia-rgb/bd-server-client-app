@@ -76,8 +76,8 @@ public class MainPageController {
             }
         });
 
-        lblUser.setText(userSession.role().name());
         lblRole.setText(userSession.role().name());
+        lblUser.setText(userSession.appUser().login());
     }
 
     public void onBtnPrevPage() {
