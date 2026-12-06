@@ -14,41 +14,27 @@ import java.util.List;
 import java.util.Map;
 
 public class TableDataService {
-    private final Role role;
+    private final ConnectionManager connectionManager;
+    private final MetadataService metadataService;
 
-    public TableDataService(Role role) {
-        this.role = role;
+    public TableDataService(ConnectionManager cm, MetadataService service) {
+        this.connectionManager = cm;
+        this.metadataService = service;
     }
 
     public Page<Map<String, Object>> getPage(String tableName, int page, int pageSize) {
-        validateTable(tableName);
+        metadataService.validateTable(tableName);
 
         if (page < 1 || pageSize < 1) {
             throw new BusinessException("Incorrect page or page size");
         }
+
         int offset = (page - 1) * pageSize;
-        try (Connection connection = getRoleConnection()) {
+        try (Connection connection = connectionManager.getConnection()) {
             List<Map<String, Object>> list = TableDataDao.findAll(connection, tableName, offset, pageSize);
             return new Page<>(list, list.size());
         } catch (SQLException e) {
             throw new DataAccessException("Connection with DB failed", e);
         }
-    }
-
-    private void validateTable(String tableName) {
-        try (Connection connection = getRoleConnection()) {
-            if (!MetadataDao.getTableNames(connection).contains(tableName)) {
-                throw new DataAccessException("Validate table failed for name " + tableName);
-            }
-        } catch (SQLException e) {
-            throw new DataAccessException("Connection with DB failed", e);
-        }
-    }
-
-    private Connection getRoleConnection() {
-        if (role == Role.User) {
-            return ConnectionManager.getUserConnection();
-        }
-        return ConnectionManager.getAdminConnection();
     }
 }

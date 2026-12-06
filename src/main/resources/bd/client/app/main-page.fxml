@@ -2,63 +2,98 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 <?import javafx.geometry.Insets?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 <GridPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
           fx:controller="bd.client.app.ui.MainPageController"
-          hgap="8" vgap="8">
+          hgap="12" vgap="8" stylesheets="@styles.css">
     <padding>
         <Insets topRightBottomLeft="8" />
     </padding>
     <columnConstraints>
-        <ColumnConstraints minWidth="150" prefWidth="150" maxWidth="150"/>
+        <ColumnConstraints minWidth="120" prefWidth="120" maxWidth="120"/>
         <ColumnConstraints hgrow="ALWAYS"/>
     </columnConstraints>
     <rowConstraints>
+        <RowConstraints minHeight="40" prefHeight="40" maxHeight="40"/>
         <RowConstraints vgrow="NEVER"/>
         <RowConstraints vgrow="ALWAYS"/>
         <RowConstraints vgrow="NEVER"/>
         <RowConstraints vgrow="NEVER"/>
     </rowConstraints>
 
-    <HBox GridPane.rowIndex="0" GridPane.columnIndex="1" spacing="8" alignment="CENTER_LEFT">
-        <fx:define>
-            <ToggleGroup fx:id="tablesGroup"/>
-        </fx:define>
+    <HBox GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="12" alignment="CENTER" styleClass="app-header">
+        <ImageView fitWidth="28" fitHeight="28">
+            <Image url="@images/logo.png" requestedWidth="56" requestedHeight="56"/>
+        </ImageView>
         <Label text="Hospital Database" styleClass="app-title"/>
-        <ToggleButton text="Diagnosis" onAction="#onBtnDiagnosis" maxWidth="Infinity" HBox.hgrow="ALWAYS" toggleGroup="$tablesGroup"/>
-        <ToggleButton text="Wards" onAction="#onBtnWards" maxWidth="Infinity" HBox.hgrow="ALWAYS" toggleGroup="$tablesGroup"/>
-        <ToggleButton text="People" onAction="#onBtnPeople" maxWidth="Infinity" HBox.hgrow="ALWAYS" toggleGroup="$tablesGroup"/>
+        <Label text="v1.0" styleClass="muted"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label fx:id="lblUser" text="User" styleClass="user-name"/>
+        <Label fx:id="lblRole" text="Role" styleClass="user-role"/>
     </HBox>
 
-    <VBox GridPane.rowIndex="1" GridPane.columnIndex="0" spacing="8">
-        <Button fx:id="btnAdd" text="Add" maxWidth="Infinity" styleClass="primary"/>
-        <Button fx:id="btnUpdate" text="Update" maxWidth="Infinity"/>
-        <Button fx:id="btnDelete" text="Delete"  maxWidth="Infinity" styleClass="danger"/>
-        <Button fx:id="btnExport" text="Export"  maxWidth="Infinity"/>
-        <Region VBox.vgrow="ALWAYS"/>
-        <Button fx:id="btnRefresh" text="Refresh" maxWidth="Infinity" styleClass="secondary"/>
-    </VBox>
+    <!-- Left columns: tables switcher -->
+    <VBox fx:id="tablesSwitcher" GridPane.rowIndex="2" GridPane.columnIndex="0" spacing="8"/>
 
-    <TableView fx:id="tableView" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+    <!-- Row 1: actions toolbar -->
+    <HBox GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="6" alignment="CENTER_LEFT" styleClass="actions-toolbar">
+        <HBox spacing="4" alignment="BOTTOM_LEFT">
+            <Label text="Table:"/>
+            <Label fx:id="lblTableName" text="-"/>
+            <Label text="Rows:"/>
+            <Label fx:id="lblRowsCount" text="-"/>
+        </HBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAdd" text="Add" prefWidth="40" maxWidth="Infinity"/>
+        <Button fx:id="btnUpdate" text="Upd" prefWidth="40" maxWidth="Infinity"/>
+        <Button fx:id="btnDelete" text="Del" prefWidth="40" maxWidth="Infinity"/>
+        <Separator orientation="VERTICAL">
+            <HBox.margin><Insets left="8" right="8"/></HBox.margin>
+        </Separator>
+        <Button fx:id="btnRefresh" text="Refresh" maxWidth="Infinity"/>
+
+        <Separator orientation="VERTICAL">
+            <HBox.margin><Insets left="8" right="8"/></HBox.margin>
+        </Separator>
+
+        <MenuButton fx:id="btnMore" text="More">
+            <items>
+                <MenuItem text="Export CSV"/>
+                <MenuItem text="View wards graph"/>
+            </items>
+        </MenuButton>
+    </HBox>
+
+    <!-- Row 2: table -->
+    <TableView fx:id="tableView" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
         <placeholder>
             <VBox alignment="CENTER" spacing="8">
                 <Label text="Select the table" styleClass="placeholder-title"/>
-                <Label text="Click on one of the tables at the top"/>
+                <Label text="Click on one of the tables at the top" styleClass="placeholder-hint"/>
             </VBox>
         </placeholder>
     </TableView>
 
-    <HBox GridPane.rowIndex="2" GridPane.columnIndex="1" spacing="12" alignment="CENTER">
-        <Button fx:id="btnPrevPage" text="Back" onAction="#onBtnPrevPage"/>
-        <Label fx:id="lblPageInfo" text="Page 0 / 0"/>
-        <Button fx:id="btnNextPage" text="Next" onAction="#onBtnNextPage"/>
+    <!-- Row 3: paging -->
+    <HBox GridPane.rowIndex="3" GridPane.columnIndex="1" spacing="12" alignment="CENTER" styleClass="paging">
+        <Button fx:id="btnPrevPage" text="Back" onAction="#onBtnPrevPage" styleClass="page"/>
+        <HBox spacing="4" alignment="CENTER">
+            <Label text="Page"/>
+            <Label fx:id="lblPageCurrent" text="0"/>
+            <Label text="/"/>
+            <Label fx:id="lblPageCount" text="0"/>
+        </HBox>
+        <Button fx:id="btnNextPage" text="Next" onAction="#onBtnNextPage" styleClass="page"/>
     </HBox>
 
-    <HBox GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="16" alignment="CENTER_LEFT" styleClass="status-bar">
-        <Label fx:id="lblStatusRole" text="Role: —"/>
-        <Label fx:id="lblStatusConnection" text="DB: —"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Label fx:id="lblStatusTable" text=""/>
+    <!-- Row 4: DB status -->
+    <HBox GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2" spacing="4" alignment="CENTER_LEFT" styleClass="status-bar">
+        <Label text="DB: PostgreSQL"/>
+        <Label text="connected" styleClass="status-ok"/>
     </HBox>
 </GridPane>

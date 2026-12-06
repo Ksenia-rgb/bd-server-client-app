@@ -1,0 +1,64 @@
+/* header */
+.app-header {
+    -fx-padding: 4 8 8 8;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-margin-bottom: 8
+}
+
+.app-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.muted {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+}
+
+.user-name {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+.user-role {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+/* placeholder tables */
+.placeholder-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+.placeholder-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* paging */
+.paging {
+    -fx-padding: 4 10 4 10;
+}
+
+/* status bar */
+.status-bar {
+    -fx-padding: 6 4 0 4;
+    -fx-border-color: #e2e8f0 transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+}
+
+.status-bar .status-ok { -fx-text-fill: #16a34a; }
+.status-bar .status-warn { -fx-text-fill: #ca8a04; }
+.status-bar .status-error { -fx-text-fill: #dc2626; }
+
+/* table rows */
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.table-row-cell:empty .table-cell {
+    -fx-border-width: 0;
+}

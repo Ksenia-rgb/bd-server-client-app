@@ -6,6 +6,8 @@ import bd.client.app.service.TableDataService;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 
 import java.util.List;
 import java.util.Map;
@@ -13,85 +15,100 @@ import java.util.Map;
 public class MainPageController {
     @FXML private TableView<Map<String, Object>> tableView;
 
-    @FXML private ToggleButton btnDiagnosis;
-    @FXML private ToggleButton btnWards;
-    @FXML private ToggleButton btnPeople;
+    @FXML private VBox tablesSwitcher;
+    private ToggleGroup tablesBtnGroup;
 
     @FXML private Button btnAdd;
     @FXML private Button btnUpdate;
     @FXML private Button btnDelete;
-    @FXML private Button btnExport;
     @FXML private Button btnRefresh;
+    @FXML private MenuButton btnMore;
 
     @FXML private Button btnPrevPage;
-    @FXML private Label lblPageInfo;
     @FXML private Button btnNextPage;
+    @FXML private Label lblPageCurrent;
+    @FXML private Label lblPageCount;
 
-    private String currentTable;
+    @FXML private Label lblUser;
+    @FXML private Label lblRole;
+    @FXML private Label lblTableName;
+    @FXML private Label lblRowsCount;
+
+    private String currentTable = "";
+    private int currentCountRows = 0;
     private List<ColumnInfo> currentColumns;
 
-    private final Role role;
-    private int page;
-    private int totalPages;
-    private static final int pageSize = 10;
+    private int currentPage = 0;
+    private int currentTotalPages = 0;
+    private static final int pageSize = 16;
 
     private final MetadataService metadataService;
     private final TableDataService tableDataService;
+    private final UserSession userSession;
 
-    public MainPageController() {
-        this.role = Role.User;
-        this.page = 0;
-        this.totalPages = 0;
-        this.metadataService = new MetadataService(role);
-        this.tableDataService = new TableDataService(role);
+    public MainPageController(MetadataService metadataService, TableDataService tableDataService, UserSession session) {
+        this.userSession = session;
+        this.metadataService = metadataService;
+        this.tableDataService = tableDataService;
     }
 
-    public void onBtnDiagnosis() {
-        final String table = "diagnosis";
-        page = 1;
-        totalPages = getTableTotalPages(table);
+    @FXML
+    public void initialize() {
+        if (userSession.role() == Role.User) {
+            disableAdminButtons();
+        }
 
-        loadPage(table);
-    }
+        tablesBtnGroup = new ToggleGroup();
+        List<String> tableNames = metadataService.getTableNames();
 
-    public void onBtnWards() {
-        final String table = "wards";
-        page = 1;
-        totalPages = getTableTotalPages(table);
+        for (String tableName : tableNames) {
+            ToggleButton btn = new ToggleButton(formatTableName(tableName));
+            btn.setToggleGroup(tablesBtnGroup);
+            btn.setMaxWidth(Double.MAX_VALUE);
+            VBox.setVgrow(btn, Priority.ALWAYS);
+            btn.setOnAction(e -> switchTable(tableName));
+            tablesSwitcher.getChildren().add(btn);
+        }
 
-        loadPage(table);
-    }
+        tablesBtnGroup.selectedToggleProperty().addListener((obs, oldT, newT) -> {
+            if (newT == null) {
+                tablesBtnGroup.selectToggle(oldT);
+            }
+        });
 
-    public void onBtnPeople() {
-        final String table = "people";
-        page = 1;
-        totalPages = getTableTotalPages(table);
-
-        loadPage(table);
+        lblUser.setText(userSession.role().name());
+        lblRole.setText(userSession.role().name());
     }
 
     public void onBtnPrevPage() {
-        if (currentTable == null || page <= 1) {
+        if (currentTable == null || currentPage <= 1) {
             return;
         }
-        page--;
-        loadPage(currentTable);
+        loadPage(currentTable, currentPage - 1);
     }
 
     public void onBtnNextPage() {
-        if (currentTable == null || page >= totalPages) {
+        if (currentTable == null || currentPage >= currentTotalPages) {
             return;
         }
-        page++;
-        loadPage(currentTable);
+        loadPage(currentTable, currentPage + 1);
     }
 
-    private void loadPage(String tableName) {
+    private void switchTable(String tableName) {
+        loadPage(tableName, 1);
+    }
+
+    private void loadPage(String tableName, int page) {
         if (!tableName.equals(currentTable)) {
             currentTable = tableName;
+            currentCountRows = metadataService.count(tableName);
             currentColumns = metadataService.getColumns(tableName);
+            currentTotalPages = getTableTotalPages(tableName);
+
+            updateTableControls();
             rebuildColumns(currentColumns);
         }
+        currentPage = page;
         updatePaginationControls();
         tableView.getItems().setAll(tableDataService.getPage(tableName, page, pageSize).items());
     }
@@ -110,14 +127,32 @@ public class MainPageController {
         }
     }
 
+    private void updateTableControls() {
+        lblTableName.setText(formatTableName(currentTable));
+        lblRowsCount.setText(Integer.toString(currentCountRows));
+    }
+
     private void updatePaginationControls() {
-        btnPrevPage.setDisable(page <= 1);
-        btnNextPage.setDisable(page >= totalPages);
-        lblPageInfo.setText(page + " / " + totalPages);
+        btnPrevPage.setDisable(currentPage <= 1);
+        btnNextPage.setDisable(currentPage >= currentTotalPages);
+        lblPageCurrent.setText(Integer.toString(currentPage));
+        lblPageCount.setText(Integer.toString(currentTotalPages));
     }
 
     private int getTableTotalPages(String tableName) {
         return (metadataService.count(tableName) + pageSize - 1) / pageSize;
+    }
+
+    private void disableAdminButtons() {
+        btnAdd.setDisable(true);
+        btnUpdate.setDisable(true);
+        btnDelete.setDisable(true);
+        btnRefresh.setDisable(true);
+        btnMore.setDisable(true);
+    }
+
+    private String formatTableName(String tableName) {
+        return tableName.substring(0, 1).toUpperCase() + tableName.substring(1);
     }
 
     private void alertWindow(final String header, final String content, final String title) {
