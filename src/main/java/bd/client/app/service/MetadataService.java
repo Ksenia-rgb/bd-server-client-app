@@ -28,7 +28,7 @@ public class MetadataService {
         if (tableNamesCache.isEmpty()) {
             try (Connection connection = connectionManager.getConnection()) {
                 tableNamesCache = MetadataDao.getTableNames(connection);
-            } catch (SQLException e) {
+            } catch (SQLException | RuntimeException e) {
                 throw new DataAccessException("Connection with DB failed", e);
             }
         }
@@ -42,6 +42,8 @@ public class MetadataService {
                 columnsCache.put(tableName, MetadataDao.getColumns(connection, tableName));
             } catch (SQLException e) {
                 throw new DataAccessException("Get columns failed from table " + tableName, e);
+            } catch (RuntimeException e) {
+                throw new DataAccessException("Connection with DB failed", e);
             }
         }
         return columnsCache.get(tableName);
@@ -52,7 +54,7 @@ public class MetadataService {
             if (!MetadataDao.getTableNames(connection).contains(tableName)) {
                 throw new DataAccessException("Validate table failed for name " + tableName);
             }
-        } catch (SQLException e) {
+        } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Connection with DB failed", e);
         }
     }
@@ -61,7 +63,7 @@ public class MetadataService {
         validateTable(tableName);
         try (Connection connection = connectionManager.getConnection()) {
             return MetadataDao.count(connection, tableName);
-        } catch (SQLException e) {
+        } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Connection with DB failed");
         }
     }

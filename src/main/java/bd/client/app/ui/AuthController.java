@@ -7,6 +7,8 @@ import bd.client.app.service.AuthService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class AuthController {
     @FXML private TextField txtUsername;
@@ -17,6 +19,8 @@ public class AuthController {
     private final AuthService authService;
     private final MainApplication app;
 
+    private final static Logger log = LoggerFactory.getLogger(AuthController.class);
+
     public AuthController(MainApplication app) {
         this.authService = new AuthService();
         this.app = app;
@@ -26,17 +30,28 @@ public class AuthController {
         lblError.setText("");
         btnLogin.setDisable(true);
 
-        try {
+        handleAction(() -> {
             UserSession session = authService.authenticate(txtUsername.getText(), txtPassword.getText());
 
             Stage stage = (Stage)btnLogin.getScene().getWindow();
             app.onAuth(stage, session);
+        });
+    }
+
+    private void handleAction(Runnable action) {
+        try {
+            action.run();
         } catch (AuthException e) {
-            lblError.setText(e.getMessage());
-            txtPassword.clear();
-            txtPassword.requestFocus();
-        } finally {
-            btnLogin.setDisable(false);
+            showError(e.getMessage());
+        } catch (Exception e) {
+            log.error("Unexpected error", e);
+            showError("An unexpected error has occurred. Please, contact the administrator.");
         }
+    }
+
+    private void showError(String text) {
+        lblError.setText(text);
+        txtPassword.clear();
+        txtPassword.requestFocus();
     }
 }

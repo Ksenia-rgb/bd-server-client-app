@@ -7,6 +7,7 @@ import bd.client.app.infrastructure.ConnectionManagerFactory;
 import bd.client.app.model.AppUser;
 import bd.client.app.model.Role;
 import bd.client.app.model.UserSession;
+import com.zaxxer.hikari.pool.HikariPool;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -23,17 +24,17 @@ public class AuthService {
             throw new AuthException("Enter login and password");
         }
         String login = username.trim();
-        ConnectionManager connectionManager = factory.create(login, password);
         try {
+            ConnectionManager connectionManager = factory.create(login, password);
             try (Connection connection = connectionManager.getConnection()) {
                 Role role = UserDao.detectRole(connection);
                 AppUser user = new AppUser(login, password);
                 return new UserSession(user, role, connectionManager);
             }
-        } catch (SQLException e) {
+        } catch (SQLException | HikariPool.PoolInitializationException e) {
             throw new AuthException("Invalid login or password");
         } catch (RuntimeException e) {
-            throw new AuthException("Unknown error");
+            throw new AuthException("Connection with DB failed");
         }
     }
 }

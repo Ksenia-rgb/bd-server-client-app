@@ -21,7 +21,7 @@ public class MainApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("auth-page.fxml"));
         fxmlLoader.setControllerFactory(cl -> new AuthController(this));
         stage.setTitle("Hospital Database: Login");
-        stage.setScene(new Scene(fxmlLoader.load(), 400, 350));
+        stage.setScene(new Scene(fxmlLoader.load(), 800, 600));
         stage.show();
     }
 

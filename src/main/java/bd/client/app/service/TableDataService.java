@@ -1,12 +1,10 @@
 package bd.client.app.service;
 
-import bd.client.app.dao.MetadataDao;
 import bd.client.app.dao.TableDataDao;
 import bd.client.app.exceptions.BusinessException;
 import bd.client.app.exceptions.DataAccessException;
 import bd.client.app.infrastructure.ConnectionManager;
 import bd.client.app.model.Page;
-import bd.client.app.model.Role;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -33,7 +31,7 @@ public class TableDataService {
         try (Connection connection = connectionManager.getConnection()) {
             List<Map<String, Object>> list = TableDataDao.findAll(connection, tableName, offset, pageSize);
             return new Page<>(list, list.size());
-        } catch (SQLException e) {
+        } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Connection with DB failed", e);
         }
     }

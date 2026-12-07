@@ -2,10 +2,7 @@ package bd.client.app.dao;
 
 import bd.client.app.model.Role;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 
 public class UserDao {
     public static Role detectRole(Connection connection) throws SQLException {

@@ -21,7 +21,7 @@ public class MetadataDao {
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Get table names failed", e);
+            throw new DataAccessException("Get table names fault", e);
         }
         return list;
     }
@@ -36,7 +36,7 @@ public class MetadataDao {
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Get columns failed from table " + tableName, e);
+            throw new DataAccessException("Get columns from table " + tableName + " fault", e);
         }
         return list;
     }
@@ -52,7 +52,7 @@ public class MetadataDao {
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Get primary keys columns failed from table " + tableName, e);
+            throw new DataAccessException("Get primary keys columns from table " + tableName + " fault", e);
         }
 
         if (pkByName.isEmpty()) {
@@ -76,7 +76,7 @@ public class MetadataDao {
                 return resultSet.getInt(1);
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Get count rows failed", e);
+            throw new DataAccessException("Get count rows from table " + tableName + " fault", e);
         }
     }
 

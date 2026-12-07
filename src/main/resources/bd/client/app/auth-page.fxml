@@ -21,5 +21,5 @@
     </VBox>
 
     <Button fx:id="btnLogin" text="Login" defaultButton="true" onAction="#onLogin" maxWidth="Infinity"/>
-    <Label fx:id="lblError"/>
+    <Label fx:id="lblError" wrapText="true" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
 </VBox>

@@ -39,7 +39,7 @@ public class TableDataDao {
                 .toList();
 
         if (insertColumns.isEmpty()) {
-            throw new ValidationException("There are no columns for insert");
+            throw new ValidationException("There are no columns for insert in table " + tableName);
         }
 
         String columnList = insertColumns.stream()
@@ -62,7 +62,7 @@ public class TableDataDao {
                 return map(resultSet);
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Insert in DB failed", e);
+            throw new DataAccessException("Insert in table " + tableName + " fault", e);
         }
     }
 

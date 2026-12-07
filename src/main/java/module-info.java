@@ -7,6 +7,8 @@ module bd.clent.app {
     requires org.apache.poi.ooxml;
     requires io.github.cdimascio.dotenv.java;
     requires jdk.jshell;
+    requires org.slf4j;
+    requires bd.clent.app;
     // requires org.apache.poi.poi;
 
     opens bd.client.app to javafx.fxml;
