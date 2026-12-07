@@ -53,7 +53,7 @@ public class TableDataDao {
                 + "(" + columnList + ")" + "VALUES (" + placeholders + ") RETURNING *";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            int i = 0;
+            int i = 1;
             for (ColumnInfo columnInfo : insertColumns) {
                 bind(statement, i++, row.get(columnInfo.name()), columnInfo);
             }
@@ -96,7 +96,7 @@ public class TableDataDao {
         String sql = "UPDATE " + tableName
                 + " SET " + setClause
                 + " WHERE " + where
-                + "RETURNING *";
+                + " RETURNING *";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             int i = 1;

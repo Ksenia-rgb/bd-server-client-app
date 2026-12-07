@@ -12,16 +12,21 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class MainApplication extends Application {
     private ConnectionManager connectionManager;
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("auth-page.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/bd/client/app/auth-page.fxml"));
         fxmlLoader.setControllerFactory(cl -> new AuthController(this));
+
+        Scene scene = new Scene(fxmlLoader.load(), 400, 300);
+        applyStyles(scene);
+
         stage.setTitle("Hospital Database: Login");
-        stage.setScene(new Scene(fxmlLoader.load(), 800, 600));
+        stage.setScene(scene);
         stage.show();
     }
 
@@ -40,13 +45,15 @@ public class MainApplication extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("main-page.fxml"));
             loader.setControllerFactory(cl -> {
                 if (cl == MainPageController.class) {
-                    MetadataService metadataService = new MetadataService(connectionManager);
-                    TableDataService tableDataService = new TableDataService(connectionManager, metadataService);
+                    MetadataService metadataService = new MetadataService(session);
+                    TableDataService tableDataService = new TableDataService(metadataService, session);
                     return new MainPageController(metadataService, tableDataService, session);
                 }
                 return null;
             });
-            stage.setScene(new Scene(loader.load(), 800, 600));
+            Scene scene = new Scene(loader.load(), 800, 600);
+            applyStyles(scene);
+            stage.setScene(scene);
             stage.setTitle("Hospital Database");
         } catch (IOException e) {
             throw new IllegalStateException("Main page load error", e);
@@ -60,5 +67,10 @@ public class MainApplication extends Application {
             e.printStackTrace();
         }
         System.exit(0);
+    }
+
+    private static void applyStyles(Scene scene) {
+        URL css = MainApplication.class.getResource("/bd/client/app/styles.css");
+        if (css != null) scene.getStylesheets().add(css.toExternalForm());
     }
 }

@@ -6,14 +6,19 @@ import bd.client.app.exceptions.ValidationException;
 import bd.client.app.model.*;
 import bd.client.app.service.MetadataService;
 import bd.client.app.service.TableDataService;
+import bd.client.app.ui.dialog.AlertDialogController;
+import bd.client.app.ui.dialog.AlertDialogFactory;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.stage.Window;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -39,12 +44,11 @@ public class MainPageController {
     @FXML private Label lblTableName;
     @FXML private Label lblRowsCount;
 
-    private String currentTable = "";
-    private int currentCountRows = 0;
+    private String currentTable;
     private List<ColumnInfo> currentColumns;
 
-    private int currentPage = 0;
-    private int currentTotalPages = 0;
+    private int currentPage;
+    private int currentTotalPages;
     private static final int pageSize = 16;
 
     private final MetadataService metadataService;
@@ -57,35 +61,49 @@ public class MainPageController {
         this.userSession = session;
         this.metadataService = metadataService;
         this.tableDataService = tableDataService;
+        AddEditDialogFactory.set(metadataService);
     }
 
     @FXML
     public void initialize() {
         try {
-            if (userSession.role() == Role.User) {
-                disableAdminButtons();
-            }
+            disableAdminButtons(true);
+
+            lblRole.setText(userSession.role().name());
+            lblUser.setText(userSession.appUser().login());
+
+            tableView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
 
             tablesBtnGroup = new ToggleGroup();
             List<String> tableNames = metadataService.getTableNames();
-
             for (String tableName : tableNames) {
-                ToggleButton btn = new ToggleButton(formatTableName(tableName));
+                ToggleButton btn = new ToggleButton(formatName(tableName));
                 btn.setToggleGroup(tablesBtnGroup);
                 btn.setMaxWidth(Double.MAX_VALUE);
                 VBox.setVgrow(btn, Priority.ALWAYS);
                 btn.setOnAction(e -> switchTable(tableName));
                 tablesSwitcher.getChildren().add(btn);
             }
-
             tablesBtnGroup.selectedToggleProperty().addListener((obs, oldT, newT) -> {
                 if (newT == null) {
                     tablesBtnGroup.selectToggle(oldT);
                 }
             });
 
-            lblRole.setText(userSession.role().name());
-            lblUser.setText(userSession.appUser().login());
+            btnAdd.disableProperty().bind(
+                    Bindings.isEmpty(tableView.getColumns())
+            );
+            btnUpdate.disableProperty().bind(
+                    Bindings.size(tableView.getSelectionModel().getSelectedItems())
+                            .isNotEqualTo(1));
+            btnDelete.disableProperty().bind(
+                    Bindings.isEmpty(tableView.getSelectionModel().getSelectedItems()));
+            btnRefresh.disableProperty().bind(
+                    Bindings.isEmpty(tableView.getColumns())
+            );
+            btnMore.disableProperty().bind(
+                    Bindings.isEmpty(tableView.getColumns())
+            );
         } catch (Exception e) {
             log.error("Initialize main page fault, e");
             tableView.setPlaceholder(new Label("Data load fault: " + e.getMessage()));
@@ -108,50 +126,58 @@ public class MainPageController {
         handleAction(() -> loadPage(currentTable, currentPage + 1));
     }
 
-    /*@FXML
+    @FXML
     public void onBtnAdd() {
+        if (currentTable.isBlank()) {
+            return;
+        }
         handleAction(() -> {
-            Map<String, Object> row = showAddDialog();
-
+            Map<String, Object> row = AddEditDialogFactory.showEditDialog(currentTable, null, false);
             if (row == null) {
                 return;
             }
             tableDataService.insert(currentTable, row);
             loadPage(currentTable, currentPage);
         });
-    }*/
+    }
 
-    /*@FXML public void onBtnUpdate() {
+    @FXML
+    public void onBtnUpdate() {
         Map<String, Object> selected = tableView.getSelectionModel().getSelectedItem();
-        if (selected == null) {
+        if (currentTable.isBlank() || selected == null) {
             return;
         }
         handleAction(() -> {
-            Map<String, Object> changes = showEditDialog(selected);
+            Map<String, Object> changes = AddEditDialogFactory.showEditDialog(currentTable, selected, true);
             if (changes == null) {
                 return;
             }
-            Map<String, Object> pk = primaryKeyFrom(selected);
+            Map<String, Object> pk = primaryKeyFrom(currentTable, selected);
             tableDataService.update(currentTable, pk, changes);
             loadPage(currentTable, currentPage);
         });
-    }*/
+    }
 
-    /*@FXML public void onBtnDelete() {
+    @FXML
+    public void onBtnDelete() {
         List<Map<String, Object>> selected = tableView.getSelectionModel().getSelectedItems();
-        if (selected.isEmpty()) {
+        if (currentTable.isBlank() || selected == null || selected.isEmpty()) {
             return;
         }
         handleAction(() -> {
-            if (selected.size() > 1 && !confirm("Delete " + selected.size() + " rows?")) {
+            if (!AlertDialogFactory.confirm(window(), "Delete", "Delete " + selected.size() + " rows?")) {
                 return;
             }
             tableDataService.deleteAll(currentTable, selected);
             loadPage(currentTable, currentPage);
         });
-    }*/
+    }
 
-    @FXML public void onBtnRefresh() {
+    @FXML
+    public void onBtnRefresh() {
+        if (currentTable == null || currentTable.isBlank()) {
+            return;
+        }
         handleAction(() -> loadPage(currentTable, currentPage));
     }
 
@@ -162,15 +188,13 @@ public class MainPageController {
     private void loadPage(String tableName, int page) {
         if (!tableName.equals(currentTable)) {
             currentTable = tableName;
-            currentCountRows = metadataService.count(tableName);
             currentColumns = metadataService.getColumns(tableName);
-            currentTotalPages = getTableTotalPages(tableName);
-
-            updateTableControls();
             rebuildColumns(currentColumns);
         }
         currentPage = page;
+        currentTotalPages = getTableTotalPages(tableName);
         updatePaginationControls();
+        updateTableControls();
         tableView.getItems().setAll(tableDataService.getPage(tableName, page, pageSize).items());
     }
 
@@ -188,9 +212,18 @@ public class MainPageController {
         }
     }
 
+    private Map<String, Object> primaryKeyFrom(String tableName, Map<String, Object> row) {
+        List<ColumnInfo> pkCols = metadataService.getPrimaryKeyColumns(tableName);
+        Map<String, Object> pk = new LinkedHashMap<>();
+        for (ColumnInfo columnInfo : pkCols) {
+            pk.put(columnInfo.name(), row.get(columnInfo.name()));
+        }
+        return pk;
+    }
+
     private void updateTableControls() {
-        lblTableName.setText(formatTableName(currentTable));
-        lblRowsCount.setText(Integer.toString(currentCountRows));
+        lblTableName.setText(formatName(currentTable));
+        lblRowsCount.setText(Integer.toString(metadataService.count(currentTable)));
     }
 
     private void updatePaginationControls() {
@@ -204,38 +237,36 @@ public class MainPageController {
         return (metadataService.count(tableName) + pageSize - 1) / pageSize;
     }
 
-    private void disableAdminButtons() {
-        btnAdd.setDisable(true);
-        btnUpdate.setDisable(true);
-        btnDelete.setDisable(true);
-        btnRefresh.setDisable(true);
-        btnMore.setDisable(true);
+    private void disableAdminButtons(boolean value) {
+        btnAdd.setDisable(value);
+        btnUpdate.setDisable(value);
+        btnDelete.setDisable(value);
+        btnRefresh.setDisable(value);
+        btnMore.setDisable(value);
     }
 
-    private String formatTableName(String tableName) {
+    private String formatName(String tableName) {
         return tableName.substring(0, 1).toUpperCase() + tableName.substring(1);
     }
 
-    private static void handleAction(Runnable action) {
+    private void handleAction(Runnable action) {
         try {
             action.run();
         } catch (ValidationException | BusinessException e) {
-            showAlert(Alert.AlertType.WARNING, "Check data", e.getMessage());
+            AlertDialogFactory.show(window(), AlertDialogController.Kind.WARNING,
+                    "Check data", e.getMessage());
         } catch (DataAccessException e) {
             log.error("Data access fault", e);
-            showAlert(Alert.AlertType.ERROR, "Error",
-                    "The operation could not be completed. Please, try again later.");
+            AlertDialogFactory.show(window(), AlertDialogController.Kind.ERROR,
+                    "Error", "The operation could not be completed. Please, try again later.");
         } catch (Exception e) {
             log.error("Unexpected error", e);
-            showAlert(Alert.AlertType.ERROR, "Error",
-                    "An unexpected error has occurred. Please, contact the administrator.");
+            AlertDialogFactory.show(window(), AlertDialogController.Kind.ERROR,
+                    "Error", "An unexpected error has occurred. Please, contact the administrator.");
         }
     }
 
-    private static void showAlert(Alert.AlertType type, String header, String content) {
-        Alert alert = new Alert(type);
-        alert.setHeaderText(header);
-        alert.setContentText(content);
-        alert.showAndWait();
+    private Window window() {
+        return tableView.getScene().getWindow();
     }
 }

@@ -43,7 +43,7 @@
 
     <!-- Row 1: actions toolbar -->
     <HBox GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="6"
-          alignment="CENTER_LEFT" styleClass="actions-toolbar">
+          alignment="CENTER_LEFT" styleClass="toolbar">
         <HBox spacing="4" alignment="BOTTOM_LEFT">
             <Label text="Table:"/>
             <Label fx:id="lblTableName" text="-"/>
@@ -51,13 +51,13 @@
             <Label fx:id="lblRowsCount" text="-"/>
         </HBox>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="btnAdd" text="Add" prefWidth="40" maxWidth="Infinity"/>
-        <Button fx:id="btnUpdate" text="Upd" prefWidth="40" maxWidth="Infinity"/>
-        <Button fx:id="btnDelete" text="Del" prefWidth="40" maxWidth="Infinity"/>
+        <Button fx:id="btnAdd" text="Add" prefWidth="40" maxWidth="Infinity" onAction="#onBtnAdd"/>
+        <Button fx:id="btnUpdate" text="Upd" prefWidth="40" maxWidth="Infinity" onAction="#onBtnUpdate"/>
+        <Button fx:id="btnDelete" text="Del" prefWidth="40" maxWidth="Infinity" onAction="#onBtnDelete"/>
         <Separator orientation="VERTICAL">
             <HBox.margin><Insets left="8" right="8"/></HBox.margin>
         </Separator>
-        <Button fx:id="btnRefresh" text="Refresh" maxWidth="Infinity"/>
+        <Button fx:id="btnRefresh" text="Refresh" maxWidth="Infinity" onAction="#onBtnRefresh"/>
 
         <Separator orientation="VERTICAL">
             <HBox.margin><Insets left="8" right="8"/></HBox.margin>

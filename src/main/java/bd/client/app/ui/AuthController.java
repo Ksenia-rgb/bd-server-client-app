@@ -26,7 +26,8 @@ public class AuthController {
         this.app = app;
     }
 
-    @FXML private void onLogin() {
+    @FXML
+    private void onLogin() {
         lblError.setText("");
         btnLogin.setDisable(true);
 
@@ -36,6 +37,7 @@ public class AuthController {
             Stage stage = (Stage)btnLogin.getScene().getWindow();
             app.onAuth(stage, session);
         });
+        btnLogin.setDisable(false);
     }
 
     private void handleAction(Runnable action) {
@@ -52,6 +54,5 @@ public class AuthController {
     private void showError(String text) {
         lblError.setText(text);
         txtPassword.clear();
-        txtPassword.requestFocus();
     }
 }

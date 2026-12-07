@@ -4,6 +4,7 @@ import bd.client.app.dao.MetadataDao;
 import bd.client.app.exceptions.DataAccessException;
 import bd.client.app.infrastructure.ConnectionManager;
 import bd.client.app.model.ColumnInfo;
+import bd.client.app.model.UserSession;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -13,13 +14,15 @@ import java.util.List;
 import java.util.Map;
 
 public class MetadataService {
+    private final UserSession session;
     private final ConnectionManager connectionManager;
 
     private List<String> tableNamesCache;
     private Map<String, List<ColumnInfo>> columnsCache;
 
-    public MetadataService(ConnectionManager cm) {
-        this.connectionManager = cm;
+    public MetadataService(UserSession session) {
+        this.session = session;
+        this.connectionManager = session.connectionManager();
         this.tableNamesCache = new ArrayList<>();
         this.columnsCache = new HashMap<>();
     }
@@ -47,6 +50,17 @@ public class MetadataService {
             }
         }
         return columnsCache.get(tableName);
+    }
+
+    public List<ColumnInfo> getPrimaryKeyColumns(String tableName) {
+        validateTable(tableName);
+        try (Connection connection = connectionManager.getConnection()) {
+            return MetadataDao.getPrimaryKeyColumns(connection, tableName);
+        } catch (SQLException e) {
+            throw new DataAccessException("Get primary key columns failed from table " + tableName, e);
+        } catch (RuntimeException e) {
+            throw new DataAccessException("Connection with DB failed", e);
+        }
     }
 
     public void validateTable(String tableName) {

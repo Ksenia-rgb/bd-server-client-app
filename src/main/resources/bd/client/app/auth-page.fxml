@@ -4,22 +4,22 @@
 <?import javafx.geometry.Insets?>
 
 <VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="bd.client.app.ui.AuthController" alignment="CENTER" spacing="16" prefWidth="360" prefHeight="280">
+      fx:controller="bd.client.app.ui.AuthController" alignment="CENTER" spacing="16" prefWidth="360" prefHeight="280" styleClass="login-card">
     <padding>
         <Insets topRightBottomLeft="24" />
     </padding>
 
-    <Label text="Hospital Database"/>
-    <Label text="System login"/>
+    <Label text="Hospital Database" styleClass="app-title"/>
+    <Label text="System login" styleClass="muted"/>
 
     <VBox spacing="8">
-        <Label text="Login"/>
+        <Label text="Login" styleClass="form-label"/>
         <TextField fx:id="txtUsername" promptText="Enter login"/>
 
-        <Label text="Password"/>
+        <Label text="Password" styleClass="form-label"/>
         <PasswordField fx:id="txtPassword" promptText="Enter password"/>
     </VBox>
 
-    <Button fx:id="btnLogin" text="Login" defaultButton="true" onAction="#onLogin" maxWidth="Infinity"/>
-    <Label fx:id="lblError" wrapText="true" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER"/>
+    <Button fx:id="btnLogin" text="Login" defaultButton="true" maxWidth="Infinity" onAction="#onLogin" styleClass="primary"/>
+    <Label fx:id="lblError" wrapText="true" maxWidth="Infinity" maxHeight="Infinity" alignment="CENTER" styleClass="error"/>
 </VBox>

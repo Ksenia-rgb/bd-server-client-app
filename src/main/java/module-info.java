@@ -8,10 +8,12 @@ module bd.clent.app {
     requires io.github.cdimascio.dotenv.java;
     requires jdk.jshell;
     requires org.slf4j;
-    requires bd.clent.app;
+    requires javafx.graphics;
+    requires java.base;
     // requires org.apache.poi.poi;
 
     opens bd.client.app to javafx.fxml;
     opens bd.client.app.ui to javafx.fxml;
     exports bd.client.app;
+    opens bd.client.app.ui.dialog to javafx.fxml;
 }
