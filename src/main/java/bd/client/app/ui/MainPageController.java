@@ -49,7 +49,7 @@ public class MainPageController {
 
     private int currentPage;
     private int currentTotalPages;
-    private static final int pageSize = 16;
+    private static final int pageSize = 12;
 
     private final MetadataService metadataService;
     private final TableDataService tableDataService;

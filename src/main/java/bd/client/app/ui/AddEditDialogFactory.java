@@ -52,11 +52,12 @@ public class AddEditDialogFactory {
 
         ButtonType saveBtn = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(saveBtn, ButtonType.CANCEL);
+        pane.lookupButton(saveBtn).getStyleClass().add("primary");
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(8);
-        grid.setPadding(new Insets(16));
+        grid.setPadding(new Insets(16, 16, 8, 16));
 
         ColumnConstraints c0 = new ColumnConstraints();
         c0.setMinWidth(130);
@@ -64,14 +65,31 @@ public class AddEditDialogFactory {
         c1.setHgrow(Priority.ALWAYS);
         grid.getColumnConstraints().addAll(c0, c1);
 
+        int row = 1;
+
+        Label title = new Label((isEdit ? "Update: " : "Insert: ") + formatName(tableName));
+        title.getStyleClass().add("app-title");
+        grid.add(title, 0, 0, 2, 1);
+        row++;
+
+        Label subtitle = new Label("Enter new values for row");
+        subtitle.getStyleClass().add("muted");
+        grid.add(subtitle, 0, row, 2, 1);
+        row++;
+
+        Separator sep = new Separator();
+        sep.setPadding(new Insets(4, 0, 4, 0));
+        grid.add(sep, 0, row, 2, 1);
+        row++;
+
         Map<String, Control> inputs = new LinkedHashMap<>();
-        int row = 0;
         for (ColumnInfo columnInfo : allColumns) {
             if (!isEdit && (columnInfo.autoIncrement() || columnInfo.generated())) {
                 continue;
             }
 
             Label label = new Label(formatField(columnInfo.name()));
+            label.getStyleClass().add("form-label");
             Control input = createInput(columnInfo);
 
             if (isEdit && initial != null) {
@@ -94,6 +112,7 @@ public class AddEditDialogFactory {
         dialog.getDialogPane().setPrefWidth(500);
 
         Button okButton = (Button)dialog.getDialogPane().lookupButton(saveBtn);
+        okButton.getStyleClass().add("primary");
         okButton.addEventFilter(ActionEvent.ACTION, event -> {
             try {
                 collectValues(allColumns, inputs);

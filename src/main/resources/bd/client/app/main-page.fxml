@@ -8,10 +8,7 @@
 <?import javafx.scene.image.Image?>
 <GridPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
           fx:controller="bd.client.app.ui.MainPageController"
-          hgap="12" vgap="8" stylesheets="@styles.css">
-    <padding>
-        <Insets topRightBottomLeft="8" />
-    </padding>
+          hgap="8" vgap="8" stylesheets="@styles.css">
     <columnConstraints>
         <ColumnConstraints minWidth="120" prefWidth="120" maxWidth="120"/>
         <ColumnConstraints hgrow="ALWAYS"/>
@@ -39,21 +36,23 @@
     </HBox>
 
     <!-- Left columns: tables switcher -->
-    <VBox fx:id="tablesSwitcher" GridPane.rowIndex="2" GridPane.columnIndex="0" spacing="8"/>
+    <VBox fx:id="tablesSwitcher" GridPane.rowIndex="2" GridPane.columnIndex="0"
+          spacing="8" styleClass="table-switcher">
+    </VBox>
 
     <!-- Row 1: actions toolbar -->
     <HBox GridPane.rowIndex="1" GridPane.columnIndex="1" spacing="6"
           alignment="CENTER_LEFT" styleClass="toolbar">
-        <HBox spacing="4" alignment="BOTTOM_LEFT">
+        <HBox spacing="4" alignment="CENTER_LEFT">
             <Label text="Table:"/>
             <Label fx:id="lblTableName" text="-"/>
             <Label text="Rows:"/>
             <Label fx:id="lblRowsCount" text="-"/>
         </HBox>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="btnAdd" text="Add" prefWidth="40" maxWidth="Infinity" onAction="#onBtnAdd"/>
-        <Button fx:id="btnUpdate" text="Upd" prefWidth="40" maxWidth="Infinity" onAction="#onBtnUpdate"/>
-        <Button fx:id="btnDelete" text="Del" prefWidth="40" maxWidth="Infinity" onAction="#onBtnDelete"/>
+        <Button fx:id="btnAdd" text="Add" prefWidth="50" maxWidth="Infinity" onAction="#onBtnAdd"/>
+        <Button fx:id="btnUpdate" text="Upd" prefWidth="50" maxWidth="Infinity" onAction="#onBtnUpdate"/>
+        <Button fx:id="btnDelete" text="Del" prefWidth="50" maxWidth="Infinity" onAction="#onBtnDelete"/>
         <Separator orientation="VERTICAL">
             <HBox.margin><Insets left="8" right="8"/></HBox.margin>
         </Separator>
@@ -74,6 +73,7 @@
     <!-- Row 2: table -->
     <TableView fx:id="tableView" GridPane.rowIndex="2" GridPane.columnIndex="1"
                GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
+        <GridPane.margin><Insets right="8" /></GridPane.margin>
         <placeholder>
             <VBox alignment="CENTER" spacing="8">
                 <Label text="Select the table" styleClass="placeholder-title"/>
@@ -83,15 +83,15 @@
     </TableView>
 
     <!-- Row 3: paging -->
-    <HBox GridPane.rowIndex="3" GridPane.columnIndex="1" spacing="12" alignment="CENTER" styleClass="paging">
-        <Button fx:id="btnPrevPage" text="Back" onAction="#onBtnPrevPage" styleClass="page"/>
+    <HBox GridPane.rowIndex="3" GridPane.columnIndex="1" spacing="12" alignment="CENTER">
+        <Button fx:id="btnPrevPage" text="Back" onAction="#onBtnPrevPage" styleClass="secondary"/>
         <HBox spacing="4" alignment="CENTER">
-            <Label text="Page"/>
-            <Label fx:id="lblPageCurrent" text="0"/>
-            <Label text="/"/>
-            <Label fx:id="lblPageCount" text="0"/>
+            <Label text="Page" styleClass="muted"/>
+            <Label fx:id="lblPageCurrent" text="0" styleClass="muted"/>
+            <Label text="/" styleClass="muted"/>
+            <Label fx:id="lblPageCount" text="0" styleClass="muted"/>
         </HBox>
-        <Button fx:id="btnNextPage" text="Next" onAction="#onBtnNextPage" styleClass="page"/>
+        <Button fx:id="btnNextPage" text="Next" onAction="#onBtnNextPage" styleClass="secondary"/>
     </HBox>
 
     <!-- Row 4: DB status -->

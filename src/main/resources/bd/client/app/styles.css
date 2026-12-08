@@ -18,48 +18,46 @@
     -fx-background-color: -color-bg;
 }
 
-
+.app-header {
+    -fx-background-color: -color-panel;
+    -fx-padding: 8 8 8 8;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-border-width: 0 0 2 0;
+}
 .app-title {
     -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-text-fill: -color-text;
 }
-.muted {
-    -fx-text-fill: -color-text-muted;
-    -fx-font-size: 11px;
-}
 .label {
     -fx-text-fill: -color-text;
+}
+.label.muted {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 12px;
 }
 .label.error {
     -fx-text-fill: -color-danger;
     -fx-font-size: 12px;
 }
 
-.app-header {
-    -fx-background-color: -color-panel;
-    -fx-padding: 8 16 16 16;
-    -fx-border-color: transparent transparent -color-border transparent;
-    -fx-border-width: 0 0 1 0;
-}
-
 .toolbar {
-    -fx-padding: 0 0 8 0;
+    -fx-padding: 8 8 0 0;
     -fx-background-color: transparent;
 }
 
 .status-bar {
-    -fx-padding: 8 4 0 4;
+    -fx-padding: 8 8 8 8;
     -fx-border-color: -color-border transparent transparent transparent;
-    -fx-border-width: 1 0 0 0;
+    -fx-border-width: 2 0 0 0;
 }
 .status-bar .label {
     -fx-text-fill: -color-text-muted;
     -fx-font-size: 11px;
 }
-.status-ok    { -fx-text-fill: -color-success; }
-.status-warn  { -fx-text-fill: -color-warning; }
-.status-error { -fx-text-fill: -color-danger;  }
+.status-bar .status-ok    { -fx-text-fill: -color-success; }
+.status-bar .status-warn  { -fx-text-fill: -color-warning; }
+.status-bar .status-error { -fx-text-fill: -color-danger;  }
 
 .user-name  {
     -fx-text-fill: -color-primary;
@@ -68,17 +66,16 @@
 .user-role { -fx-text-fill: -color-text-muted; }
 
 .button {
-    -fx-background-color: -color-white;
+    -fx-background-color: -color-panel;
     -fx-text-fill: -color-text;
-    -fx-border-color: -color-border;
+    -fx-border-color: #cbd5e1;
     -fx-border-width: 1;
     -fx-border-radius: 4;
     -fx-background-radius: 4;
-    -fx-padding: 6 14;
     -fx-cursor: hand;
 }
-.button:hover    { -fx-background-color: -color-panel; }
-.button:pressed  { -fx-background-color: #e2e8f0; }
+.button:hover    { -fx-background-color: #e2e8f0; }
+.button:pressed  { -fx-background-color: #cbd5e1; }
 .button:disabled { -fx-opacity: 0.5; }
 
 .button.primary {
@@ -98,14 +95,17 @@
 .button.secondary {
     -fx-background-color: -color-panel;
     -fx-text-fill: -color-text;
-    -fx-border-color: -color-border;
+    -fx-border-color: #cbd5e1;
+}
+
+.table-switcher {
+    -fx-padding: 0 0 0 8;
 }
 
 .toggle-button {
     -fx-background-color: transparent;
     -fx-text-fill: -color-text;
-    -fx-border-color: transparent;
-    -fx-padding: 6 14;
+    -fx-border-color: #cbd5e1;
     -fx-background-radius: 4;
     -fx-border-radius: 4;
     -fx-cursor: hand;
@@ -115,6 +115,24 @@
     -fx-background-color: -color-primary;
     -fx-text-fill: white;
 }
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.menu-button:hover { -fx-background-color: -color-panel; }
+
+.context-menu {
+    -fx-background-color: -color-white;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+.menu-item { -fx-padding: 6 16; }
+.menu-item:focused { -fx-background-color: -color-panel; }
 
 .text-field, .password-field {
     -fx-background-color: -color-white;
@@ -139,11 +157,17 @@
 }
 .table-view .column-header-background {
     -fx-background-color: -color-panel;
+    -fx-border-color: transparent -color-border -color-border transparent;
+    -fx-border-width: 0 0 1 0;
 }
 .table-view .column-header {
     -fx-background-color: transparent;
-    -fx-border-color: transparent -color-border transparent transparent;
     -fx-padding: 8 12;
+}
+.table-view .column-header-background .filler {
+    -fx-background-color: -color-panel;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0;
 }
 .table-view .column-header .label {
     -fx-text-fill: -color-text;
@@ -154,7 +178,7 @@
     -fx-background-color: -color-white;
     -fx-border-color: transparent transparent -color-border transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-cell-size: 32;
+    -fx-cell-size: 28;
 }
 .table-row-cell:odd {
     -fx-background-color: #fafbfc;
@@ -178,22 +202,6 @@
     -fx-text-fill: -color-text-muted;
 }
 
-.list-view {
-    -fx-background-color: -color-white;
-    -fx-border-color: -color-border;
-    -fx-border-width: 1;
-}
-.list-cell {
-    -fx-padding: 8 12;
-    -fx-background-color: -color-white;
-}
-.list-cell:odd { -fx-background-color: -color-white; }
-.list-cell:hover { -fx-background-color: -color-panel; }
-.list-cell:selected {
-    -fx-background-color: -color-selected;
-    -fx-text-fill: -color-text;
-}
-
 .scroll-bar { -fx-background-color: transparent; }
 .scroll-bar .thumb {
     -fx-background-color: #cbd5e1;
@@ -203,37 +211,26 @@
 .scroll-bar .increment-button,
 .scroll-bar .decrement-button { -fx-background-color: transparent; }
 
-
-.menu-button {
-    -fx-background-color: transparent;
-    -fx-border-color: -color-border;
-    -fx-border-width: 1;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-}
-.menu-button:hover { -fx-background-color: -color-panel; }
-
-.context-menu {
-    -fx-background-color: -color-white;
-    -fx-border-color: -color-border;
-    -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
-}
-.menu-item { -fx-padding: 6 16; }
-.menu-item:focused { -fx-background-color: -color-panel; }
-
 .dialog-pane {
     -fx-background-color: -color-white;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
 }
+
+.dialog-pane > .content {
+    -fx-background-color: -color-white;
+}
+
+.dialog-pane .button {
+    -fx-min-width: 90;
+}
+
 .app-dialog {
     -fx-background-color: -color-white;
 }
 .app-dialog > .button-bar > .container {
-    -fx-padding: 8 16 12 16;
+    -fx-padding: 8 16 8 16;
     -fx-spacing: 8;
-}
-.dialog-pane .button {
-    -fx-min-width: 90;
 }
 
 .app-alert > .header-panel {
