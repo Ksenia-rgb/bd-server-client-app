@@ -162,7 +162,7 @@
 }
 .table-view .column-header {
     -fx-background-color: transparent;
-    -fx-padding: 8 12;
+    -fx-padding: 6 12;
 }
 .table-view .column-header-background .filler {
     -fx-background-color: -color-panel;
@@ -170,6 +170,7 @@
     -fx-border-width: 0;
 }
 .table-view .column-header .label {
+    -fx-alignment: CENTER_RIGHT;
     -fx-text-fill: -color-text;
     -fx-font-weight: bold;
     -fx-font-size: 12px;
@@ -225,11 +226,11 @@
     -fx-min-width: 90;
 }
 
-.app-dialog {
+.dialog-pane.app-dialog {
     -fx-background-color: -color-white;
 }
-.app-dialog > .button-bar > .container {
-    -fx-padding: 8 16 8 16;
+.dialog-pane.app-dialog > .button-bar > .container {
+    -fx-padding: 16 16 16 16;
     -fx-spacing: 8;
 }
 
@@ -252,4 +253,68 @@
     -fx-font-size: 12px;
     -fx-text-fill: -color-text-muted;
     -fx-font-weight: bold;
+}
+
+.combo-box {
+    -fx-background-color: -color-white;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 8;
+    -fx-pref-height: 32;
+}
+.combo-box:focused {
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.2), 3, 0, 0, 0);
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4 0 4;
+}
+.combo-box .arrow {
+    -fx-background-color: -color-text-muted;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 4 6;
+    -fx-text-fill: -color-text;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -color-white;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.12), 8, 0, 0, 2);
+}
+.combo-box-popup .list-cell {
+    -fx-padding: 6 10;
+    -fx-background-color: -color-white;
+    -fx-text-fill: -color-text;
+}
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: -color-panel;
+}
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -color-selected;
+    -fx-text-fill: -color-text;
+}
+
+.combo-box-popup .list-view .list-cell:filled:focused:selected {
+    -fx-background-color: -color-selected;
+}
+
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.separator:horizontal .line {
+    -fx-border-color: -color-border transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+    -fx-padding: 0;
 }

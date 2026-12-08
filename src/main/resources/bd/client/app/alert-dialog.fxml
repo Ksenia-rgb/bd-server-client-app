@@ -6,7 +6,7 @@
 
 <?import javafx.scene.image.ImageView?>
 <DialogPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="bd.client.app.ui.dialog.AlertDialogController"
+            fx:controller="bd.client.app.ui.alert.AlertDialogController"
             prefWidth="420" stylesheets="@styles.css" styleClass="app-dialog">
     <content>
         <HBox spacing="14" alignment="CENTER_LEFT">

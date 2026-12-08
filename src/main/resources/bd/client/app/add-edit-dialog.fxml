@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="bd.client.app.ui.addedit.AddEditDialogController"
+            prefWidth="560" minHeight="480" styleClass="app-dialog"/>

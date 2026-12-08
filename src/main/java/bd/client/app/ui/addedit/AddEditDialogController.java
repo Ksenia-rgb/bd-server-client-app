@@ -1,10 +1,10 @@
-package bd.client.app.ui;
+package bd.client.app.ui.addedit;
 
 import bd.client.app.exceptions.ValidationException;
 import bd.client.app.model.ColumnInfo;
 import bd.client.app.service.MetadataService;
-import bd.client.app.ui.dialog.AlertDialogController;
-import bd.client.app.ui.dialog.AlertDialogFactory;
+import bd.client.app.ui.alert.AlertDialogController;
+import bd.client.app.ui.alert.AlertDialogFactory;
 import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
@@ -14,7 +14,6 @@ import javafx.scene.layout.Priority;
 import javafx.stage.Window;
 
 import java.math.BigDecimal;
-import java.net.URL;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
@@ -23,16 +22,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class AddEditDialogFactory {
-    private static MetadataService metadataService = null;
-
-    private AddEditDialogFactory(){};
-
-    public static void set(MetadataService ms) {
-        metadataService = ms;
-    }
-
-    public static Map<String, Object> showEditDialog(String tableName, Map<String, Object> initial, boolean isEdit) {
+public class AddEditDialogController {
+    public void showEditDialog(MetadataService metadataService, Dialog<Map<String, Object>> dialog,
+                                              String tableName, Map<String, Object> initial, boolean isEdit) {
         if (metadataService == null) {
             throw new ValidationException("Metadata service was not initialized");
         }
@@ -42,22 +34,14 @@ public class AddEditDialogFactory {
                 .map(ColumnInfo::name)
                 .collect(Collectors.toSet());
 
-        Dialog<Map<String, Object>> dialog = new Dialog<>();
-        dialog.setTitle((isEdit ? "Update: " : "Insert: ") + formatName(tableName));
-        dialog.setResizable(true);
-
-        DialogPane pane = dialog.getDialogPane();
-        applyStyles(pane);
-        pane.getStyleClass().add("app-dialog");
-
         ButtonType saveBtn = new ButtonType("Save", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(saveBtn, ButtonType.CANCEL);
-        pane.lookupButton(saveBtn).getStyleClass().add("primary");
+        dialog.getDialogPane().lookupButton(saveBtn).getStyleClass().add("primary");
 
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(8);
-        grid.setPadding(new Insets(16, 16, 8, 16));
+        grid.setPadding(new Insets(24, 24, 8, 24));
 
         ColumnConstraints c0 = new ColumnConstraints();
         c0.setMinWidth(130);
@@ -78,7 +62,6 @@ public class AddEditDialogFactory {
         row++;
 
         Separator sep = new Separator();
-        sep.setPadding(new Insets(4, 0, 4, 0));
         grid.add(sep, 0, row, 2, 1);
         row++;
 
@@ -124,7 +107,6 @@ public class AddEditDialogFactory {
         });
 
         dialog.setResultConverter(btn -> btn == saveBtn ? collectValues(allColumns, inputs) : null);
-        return dialog.showAndWait().orElse(null);
     }
 
     private static Control createInput(ColumnInfo columnInfo) {
@@ -179,7 +161,7 @@ public class AddEditDialogFactory {
 
             Object value = readInput(input, columnInfo);
             if (value == null) {
-                throw new ValidationException("Field \"" + formatField(columnInfo.name()) + "\" is mandatory");
+                throw new ValidationException("Select \"" + formatField(columnInfo.name()) + "\"");
             }
             result.put(columnInfo.name(), value);
         }
@@ -224,12 +206,5 @@ public class AddEditDialogFactory {
 
     private static String formatField(String field) {
         return formatName(field).replace('_', ' ');
-    }
-
-    private static void applyStyles(DialogPane pane) {
-        URL css = AddEditDialogFactory.class.getResource("/bd/client/app/styles.css");
-        if (css != null) {
-            pane.getStylesheets().add(css.toExternalForm());
-        }
     }
 }

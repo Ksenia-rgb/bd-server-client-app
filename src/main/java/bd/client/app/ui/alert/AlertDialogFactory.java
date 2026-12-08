@@ -1,4 +1,4 @@
-package bd.client.app.ui.dialog;
+package bd.client.app.ui.alert;
 
 import bd.client.app.MainApplication;
 import javafx.fxml.FXMLLoader;

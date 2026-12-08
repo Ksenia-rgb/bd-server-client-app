@@ -4,10 +4,15 @@ import bd.client.app.exceptions.BusinessException;
 import bd.client.app.exceptions.DataAccessException;
 import bd.client.app.exceptions.ValidationException;
 import bd.client.app.model.*;
+import bd.client.app.service.DiagnosisService;
 import bd.client.app.service.MetadataService;
 import bd.client.app.service.TableDataService;
-import bd.client.app.ui.dialog.AlertDialogController;
-import bd.client.app.ui.dialog.AlertDialogFactory;
+import bd.client.app.service.WardService;
+import bd.client.app.ui.addedit.AddEditDialogController;
+import bd.client.app.ui.addedit.AddEditDialogFactory;
+import bd.client.app.ui.alert.AlertDialogController;
+import bd.client.app.ui.alert.AlertDialogFactory;
+import bd.client.app.ui.patient.PatientDialogFactory;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
@@ -21,6 +26,7 @@ import org.slf4j.LoggerFactory;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class MainPageController {
     @FXML private TableView<Map<String, Object>> tableView;
@@ -51,17 +57,20 @@ public class MainPageController {
     private int currentTotalPages;
     private static final int pageSize = 12;
 
+    private final UserSession userSession;
     private final MetadataService metadataService;
     private final TableDataService tableDataService;
-    private final UserSession userSession;
+    private final DiagnosisService diagnosisService;
+    private final WardService wardService;
 
     private static final Logger log = LoggerFactory.getLogger(MainPageController.class);
 
-    public MainPageController(MetadataService metadataService, TableDataService tableDataService, UserSession session) {
+    public MainPageController(UserSession session, MetadataService ms, TableDataService ts, DiagnosisService ds, WardService ws) {
         this.userSession = session;
-        this.metadataService = metadataService;
-        this.tableDataService = tableDataService;
-        AddEditDialogFactory.set(metadataService);
+        this.metadataService = ms;
+        this.tableDataService = ts;
+        this.wardService = ws;
+        this.diagnosisService = ds;
     }
 
     @FXML
@@ -132,7 +141,12 @@ public class MainPageController {
             return;
         }
         handleAction(() -> {
-            Map<String, Object> row = AddEditDialogFactory.showEditDialog(currentTable, null, false);
+            Map<String, Object> row;
+            if (Objects.equals(currentTable, "people")) {
+                row = PatientDialogFactory.show(diagnosisService, wardService, null, false);
+            } else {
+                row = AddEditDialogFactory.show(metadataService, currentTable, null, false);
+            }
             if (row == null) {
                 return;
             }
@@ -148,7 +162,12 @@ public class MainPageController {
             return;
         }
         handleAction(() -> {
-            Map<String, Object> changes = AddEditDialogFactory.showEditDialog(currentTable, selected, true);
+            Map<String, Object> changes;
+            if (Objects.equals(currentTable, "people")) {
+                changes = PatientDialogFactory.show(diagnosisService, wardService, selected, true);
+            } else {
+                changes = AddEditDialogFactory.show(metadataService, currentTable, selected, true);
+            }
             if (changes == null) {
                 return;
             }
@@ -202,7 +221,7 @@ public class MainPageController {
         tableView.getColumns().clear();
 
         for (ColumnInfo columnInfo: columns) {
-            TableColumn<Map<String, Object>, String> tableColumn = new TableColumn<>(columnInfo.name());
+            TableColumn<Map<String, Object>, String> tableColumn = new TableColumn<>(formatField(columnInfo.name()));
             tableColumn.setCellValueFactory(cd -> {
                 Object value = cd.getValue().get(columnInfo.name());
                 return new SimpleStringProperty(value == null ? "" : value.toString());
@@ -249,6 +268,10 @@ public class MainPageController {
         return tableName.substring(0, 1).toUpperCase() + tableName.substring(1);
     }
 
+    private String formatField(String field) {
+        return formatName(field).replace('_', ' ');
+    }
+
     private void handleAction(Runnable action) {
         try {
             action.run();
@@ -258,11 +281,11 @@ public class MainPageController {
         } catch (DataAccessException e) {
             log.error("Data access fault", e);
             AlertDialogFactory.show(window(), AlertDialogController.Kind.ERROR,
-                    "Error", "The operation could not be completed. Please, try again later.");
+                    "Error", "The operation could not be completed.\nPlease, try again later.");
         } catch (Exception e) {
             log.error("Unexpected error", e);
             AlertDialogFactory.show(window(), AlertDialogController.Kind.ERROR,
-                    "Error", "An unexpected error has occurred. Please, contact the administrator.");
+                    "Error", "An unexpected error has occurred.\nPlease, contact the administrator.");
         }
     }
 

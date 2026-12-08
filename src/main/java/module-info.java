@@ -15,5 +15,7 @@ module bd.clent.app {
     opens bd.client.app to javafx.fxml;
     opens bd.client.app.ui to javafx.fxml;
     exports bd.client.app;
-    opens bd.client.app.ui.dialog to javafx.fxml;
+    opens bd.client.app.ui.alert to javafx.fxml;
+    opens bd.client.app.ui.patient to javafx.fxml;
+    opens bd.client.app.ui.addedit to javafx.fxml;
 }

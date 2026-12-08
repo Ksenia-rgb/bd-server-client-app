@@ -1,4 +1,4 @@
-package bd.client.app.ui.dialog;
+package bd.client.app.ui.alert;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
