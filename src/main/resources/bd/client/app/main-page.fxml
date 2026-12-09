@@ -66,6 +66,9 @@
             <items>
                 <MenuItem text="Export" onAction="#onBtnExport"/>
                 <MenuItem text="Diagram" onAction="#onBtnDiagram"/>
+                <SeparatorMenuItem/>
+
+                <MenuItem fx:id="miCreateUser" text="Create user" onAction="#onBtnCreateUser"/>
             </items>
         </MenuButton>
     </HBox>

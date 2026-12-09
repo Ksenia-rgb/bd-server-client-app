@@ -14,10 +14,10 @@ import java.io.IOException;
 import java.net.URL;
 
 public class MainApplication extends Application {
-    private ConnectionManager connectionManager;
-
     @Override
     public void start(Stage stage) throws IOException {
+        ConnectionManager.init();
+
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/bd/client/app/auth-page.fxml"));
         fxmlLoader.setControllerFactory(cl -> new AuthController(this));
 
@@ -31,15 +31,10 @@ public class MainApplication extends Application {
 
     @Override
     public void stop() {
-        if (connectionManager != null) {
-            connectionManager.shutdown();
-            connectionManager = null;
-        }
+        ConnectionManager.shutdown();
     }
 
     public void onAuth(Stage stage, UserSession session) {
-        this.connectionManager = session.connectionManager();
-
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("main-page.fxml"));
             loader.setControllerFactory(cl -> {
@@ -49,8 +44,9 @@ public class MainApplication extends Application {
                     DiagnosisService diagnosisService = new DiagnosisService(session);
                     WardService wardService = new WardService(session);
                     ReportService reportService = new ReportService(session, metadataService);
+                    UserService userService = new UserService(session);
                     return new MainPageController(session, metadataService, tableDataService,
-                            diagnosisService, wardService, reportService);
+                            diagnosisService, wardService, reportService, userService);
                 }
                 return null;
             });

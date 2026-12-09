@@ -22,14 +22,14 @@ import java.util.Map;
 
 public class ReportService {
     private final Map<String, TableExporter> exporters;
-    private final ConnectionManager connectionManager;
+    private final UserSession userSession;
     private final MetadataService metadataService;
 
     public ReportService(UserSession session, MetadataService metadataService) {
         this.exporters = new LinkedHashMap<>();
         this.exporters.put("xlsx", new XlsxExporter());
 
-        this.connectionManager = session.connectionManager();
+        this.userSession = session;
         this.metadataService = metadataService;
     }
 
@@ -42,7 +42,7 @@ public class ReportService {
         }
 
         List<TableExportData> data = new ArrayList<>();
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(userSession.role())) {
             for (String tableName : exportData.tableNames().stream().map(this::formatNameReverse).toList()) {
                 List<ColumnInfo> columns = metadataService.getColumns(tableName);
                 List<Map<String, Object>> rows = TableDataDao.findAll(connection, tableName, 0, -1);

@@ -16,12 +16,10 @@ import java.util.Map;
 
 public class TableDataService {
     private final UserSession session;
-    private final ConnectionManager connectionManager;
     private final MetadataService metadataService;
 
     public TableDataService(UserSession session, MetadataService metadataService) {
         this.session = session;
-        this.connectionManager = session.connectionManager();
         this.metadataService = metadataService;
     }
 
@@ -33,7 +31,7 @@ public class TableDataService {
         }
 
         int offset = (page - 1) * pageSize;
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             List<Map<String, Object>> list = TableDataDao.findAll(connection, tableName, offset, pageSize);
             return new Page<>(list, list.size());
         } catch (SQLException | RuntimeException e) {
@@ -49,7 +47,7 @@ public class TableDataService {
             throw new ValidationException("No data for insert");
         }
 
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             return TableDataDao.insert(connection, tableName, row);
         } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Insert in table " + tableName + " fault", e);
@@ -64,7 +62,7 @@ public class TableDataService {
             throw new ValidationException("No data for update");
         }
 
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             return TableDataDao.update(connection, tableName, pk, changes);
         } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Update table table " + tableName + " fault", e);
@@ -79,7 +77,7 @@ public class TableDataService {
             throw new ValidationException("No data for delete");
         }
 
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             TableDataDao.delete(connection, tableName, pk);
         } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Delete from table " + tableName + " fault", e);
@@ -100,7 +98,7 @@ public class TableDataService {
             }
         }
 
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             boolean originalAutoCommit = connection.getAutoCommit();
             connection.setAutoCommit(false);
             try {
@@ -120,7 +118,7 @@ public class TableDataService {
     }
 
     private void requireAdmin() {
-        if (session.role() != Role.Admin) {
+        if (!session.role().isAdmin()) {
             throw new BusinessException("No permissions to change data");
         }
     }

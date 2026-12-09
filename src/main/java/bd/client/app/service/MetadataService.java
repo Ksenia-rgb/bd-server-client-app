@@ -15,21 +15,19 @@ import java.util.Map;
 
 public class MetadataService {
     private final UserSession session;
-    private final ConnectionManager connectionManager;
 
     private List<String> tableNamesCache;
     private Map<String, List<ColumnInfo>> columnsCache;
 
     public MetadataService(UserSession session) {
         this.session = session;
-        this.connectionManager = session.connectionManager();
         this.tableNamesCache = new ArrayList<>();
         this.columnsCache = new HashMap<>();
     }
 
     public List<String> getTableNames() {
         if (tableNamesCache.isEmpty()) {
-            try (Connection connection = connectionManager.getConnection()) {
+            try (Connection connection = ConnectionManager.getConnection(session.role())) {
                 tableNamesCache = MetadataDao.getTableNames(connection);
             } catch (SQLException | RuntimeException e) {
                 throw new DataAccessException("Connection with DB failed", e);
@@ -41,7 +39,7 @@ public class MetadataService {
     public List<ColumnInfo> getColumns(String tableName) {
         validateTable(tableName);
         if (!columnsCache.containsKey(tableName)) {
-            try (Connection connection = connectionManager.getConnection()) {
+            try (Connection connection = ConnectionManager.getConnection(session.role())) {
                 columnsCache.put(tableName, MetadataDao.getColumns(connection, tableName));
             } catch (SQLException e) {
                 throw new DataAccessException("Get columns failed from table " + tableName, e);
@@ -54,7 +52,7 @@ public class MetadataService {
 
     public List<ColumnInfo> getPrimaryKeyColumns(String tableName) {
         validateTable(tableName);
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             return MetadataDao.getPrimaryKeyColumns(connection, tableName);
         } catch (SQLException e) {
             throw new DataAccessException("Get primary key columns failed from table " + tableName, e);
@@ -64,7 +62,7 @@ public class MetadataService {
     }
 
     public void validateTable(String tableName) {
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             if (!MetadataDao.getTableNames(connection).contains(tableName)) {
                 throw new DataAccessException("Validate table failed for name " + tableName);
             }
@@ -75,7 +73,7 @@ public class MetadataService {
 
     public int count(String tableName) {
         validateTable(tableName);
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             return MetadataDao.count(connection, tableName);
         } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Connection with DB failed");

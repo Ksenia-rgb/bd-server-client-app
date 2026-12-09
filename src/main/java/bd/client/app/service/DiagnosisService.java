@@ -11,14 +11,14 @@ import java.sql.SQLException;
 import java.util.List;
 
 public class DiagnosisService {
-    private final ConnectionManager connectionManager;
+    UserSession session;
 
     public DiagnosisService(UserSession session) {
-        this.connectionManager = session.connectionManager();
+        this.session = session;
     }
 
     public List<Diagnosis> findAll() {
-        try (Connection connection = connectionManager.getConnection()) {
+        try (Connection connection = ConnectionManager.getConnection(session.role())) {
             return DiagnosisDao.findAll(connection);
         } catch (SQLException | RuntimeException e) {
             throw new DataAccessException("Connection with DB failed", e);

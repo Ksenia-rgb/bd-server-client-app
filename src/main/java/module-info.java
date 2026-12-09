@@ -11,6 +11,7 @@ module bd.clent.app {
     requires javafx.graphics;
     requires java.base;
     requires javafx.base;
+    requires jbcrypt;
     // requires org.apache.poi.poi;
 
     opens bd.client.app to javafx.fxml;
@@ -20,5 +21,6 @@ module bd.clent.app {
     opens bd.client.app.ui.patient to javafx.fxml;
     opens bd.client.app.ui.addedit to javafx.fxml;
     opens bd.client.app.ui.export to javafx.fxml;
+    opens bd.client.app.ui.user to javafx.fxml;
     exports bd.client.app.ui;
 }

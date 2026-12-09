@@ -11,6 +11,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class MetadataDao {
+    private static final Set<String> HIDDEN_TABLES = Set.of("app_users");
+
     public static List<String> getTableNames(Connection connection) {
         List<String> list = new ArrayList<>();
         try {
@@ -23,7 +25,9 @@ public class MetadataDao {
         } catch (SQLException e) {
             throw new DataAccessException("Get table names fault", e);
         }
-        return list;
+        return list.stream()
+                .filter(t -> !HIDDEN_TABLES.contains(t.toLowerCase()))
+                .toList();
     }
 
     public static List<ColumnInfo> getColumns(Connection connection, String tableName) {

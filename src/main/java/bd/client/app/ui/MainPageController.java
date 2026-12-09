@@ -10,7 +10,9 @@ import bd.client.app.ui.alert.AlertDialogController;
 import bd.client.app.ui.alert.AlertDialogFactory;
 import bd.client.app.ui.export.ExportDialogFactory;
 import bd.client.app.ui.patient.PatientDialogFactory;
+import bd.client.app.ui.user.UserDialogFactory;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -39,6 +41,7 @@ public class MainPageController {
     @FXML private Button btnDelete;
     @FXML private Button btnRefresh;
     @FXML private MenuButton btnMore;
+    @FXML private MenuItem miCreateUser;
 
     @FXML private Button btnPrevPage;
     @FXML private Button btnNextPage;
@@ -63,23 +66,28 @@ public class MainPageController {
     private final DiagnosisService diagnosisService;
     private final WardService wardService;
     private final ReportService reportService;
+    private final UserService userService;
 
     private static final Logger log = LoggerFactory.getLogger(MainPageController.class);
 
     public MainPageController(UserSession session, MetadataService ms, TableDataService ts,
-                              DiagnosisService ds, WardService ws, ReportService rs) {
+                              DiagnosisService ds, WardService ws, ReportService rs, UserService us) {
         this.userSession = session;
         this.metadataService = ms;
         this.tableDataService = ts;
         this.wardService = ws;
         this.diagnosisService = ds;
         this.reportService = rs;
+        this.userService = us;
     }
 
     @FXML
     public void initialize() {
         try {
-            disableAdminButtons(true);
+            disableAdminButtons(false);
+            if (!userSession.role().isAdmin()) {
+                miCreateUser.setDisable(true);
+            }
 
             lblRole.setText(userSession.role().name());
             lblUser.setText(userSession.appUser().login());
@@ -104,15 +112,16 @@ public class MainPageController {
 
             btnAdd.disableProperty().bind(
                     Bindings.isEmpty(tableView.getColumns())
-            );
+                            .or(new SimpleBooleanProperty(!userSession.role().isAdmin())));
             btnUpdate.disableProperty().bind(
                     Bindings.size(tableView.getSelectionModel().getSelectedItems())
-                            .isNotEqualTo(1));
+                            .isNotEqualTo(1)
+                            .or(new SimpleBooleanProperty(!userSession.role().isAdmin())));
             btnDelete.disableProperty().bind(
-                    Bindings.isEmpty(tableView.getSelectionModel().getSelectedItems()));
+                    Bindings.isEmpty(tableView.getSelectionModel().getSelectedItems())
+                            .or(new SimpleBooleanProperty(!userSession.role().isAdmin())));
             btnRefresh.disableProperty().bind(
-                    Bindings.isEmpty(tableView.getColumns())
-            );
+                    Bindings.isEmpty(tableView.getColumns()));
         } catch (Exception e) {
             log.error("Initialize main page fault, e");
             tableView.setPlaceholder(new Label("Data load fault: " + e.getMessage()));
@@ -226,6 +235,11 @@ public class MainPageController {
         handleAction(() -> WardOccupancyDialog.show(wardService, window()));
     }
 
+    @FXML
+    public void onBtnCreateUser() {
+        handleAction(() -> UserDialogFactory.show(userService, window()));
+    }
+
     private void switchTable(String tableName) {
         handleAction(() -> loadPage(tableName, 1));
     }
@@ -282,11 +296,13 @@ public class MainPageController {
         return (metadataService.count(tableName) + pageSize - 1) / pageSize;
     }
 
-    private void disableAdminButtons(boolean value) {
-        btnAdd.setDisable(value);
-        btnUpdate.setDisable(value);
-        btnDelete.setDisable(value);
-        btnRefresh.setDisable(value);
+    private void disableAdminButtons(boolean checkRole) {
+        if (!checkRole || (checkRole && !userSession.role().isAdmin())) {
+            btnAdd.setDisable(true);
+            btnUpdate.setDisable(true);
+            btnDelete.setDisable(true);
+            btnRefresh.setDisable(true);
+        }
     }
 
     private String formatName(String tableName) {

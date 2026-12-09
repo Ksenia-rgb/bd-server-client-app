@@ -1,5 +1,9 @@
 package bd.client.app.model;
 
 public enum Role {
-    User, Admin
+    USER, ADMIN;
+
+    public boolean isAdmin() {
+        return this == ADMIN;
+    }
 }
