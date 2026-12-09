@@ -6,6 +6,7 @@ import bd.client.app.exceptions.ValidationException;
 import bd.client.app.infrastructure.ConnectionManager;
 import bd.client.app.model.UserSession;
 import bd.client.app.model.Ward;
+import bd.client.app.model.WardOccupancy;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -25,6 +26,14 @@ public class WardService {
         try (Connection connection = connectionManager.getConnection()) {
             return WardDao.findAvailable(connection, diagnosisId, currentWardId, patientId);
         } catch (SQLException | RuntimeException e) {
+            throw new DataAccessException("Connection with DB failed", e);
+        }
+    }
+
+    public List<WardOccupancy> getOccupancy() {
+        try (Connection connection = connectionManager.getConnection()) {
+            return WardDao.getOccupancy(connection);
+        } catch (SQLException e) {
             throw new DataAccessException("Connection with DB failed", e);
         }
     }

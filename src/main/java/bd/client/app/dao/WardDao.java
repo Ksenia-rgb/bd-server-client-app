@@ -2,6 +2,7 @@ package bd.client.app.dao;
 
 import bd.client.app.exceptions.DataAccessException;
 import bd.client.app.model.Ward;
+import bd.client.app.model.WardOccupancy;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class WardDao {
             statement.setInt(i++, patientId);
             try (ResultSet res = statement.executeQuery()) {
                 while (res.next()) {
-                    list.add(map(res));
+                    list.add(mapWard(res));
                 }
             }
             return list;
@@ -48,14 +49,41 @@ public class WardDao {
         }
     }
 
-    private static Ward map(ResultSet resultSet) {
+    public static List<WardOccupancy> getOccupancy(Connection connection) {
+        String sql = "SELECT ward_name as name, occupied, max_count FROM wards_view";
+
+        List<WardOccupancy> list = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            try (ResultSet res = statement.executeQuery()) {
+                while (res.next()) {
+                    list.add(mapOccupancy(res));
+                }
+            }
+            return list;
+        } catch (SQLException e) {
+            throw new DataAccessException("Get wards occupancy fault");
+        }
+    }
+
+    private static Ward mapWard(ResultSet res) {
         try {
-            int id = resultSet.getInt("id");
-            String name = resultSet.getString("name");
-            int maxCount = resultSet.getInt("max_count");
-            int freePlaces = resultSet.getInt("free_places");
-            boolean isCurrent = resultSet.getBoolean("is_current");
+            int id = res.getInt("id");
+            String name = res.getString("name");
+            int maxCount = res.getInt("max_count");
+            int freePlaces = res.getInt("free_places");
+            boolean isCurrent = res.getBoolean("is_current");
             return new Ward(id, name, maxCount, freePlaces, isCurrent);
+        } catch (SQLException e) {
+            throw new IllegalStateException("ResultSet mapping failed", e);
+        }
+    }
+
+    private static WardOccupancy mapOccupancy(ResultSet res) {
+        try {
+            String name = res.getString("name");
+            int occupied = res.getInt("occupied");
+            int maxCount = res.getInt("max_count");
+            return new WardOccupancy(name, occupied, maxCount);
         } catch (SQLException e) {
             throw new IllegalStateException("ResultSet mapping failed", e);
         }

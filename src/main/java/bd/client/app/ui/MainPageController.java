@@ -223,6 +223,7 @@ public class MainPageController {
 
     @FXML
     public void onBtnDiagram() {
+        handleAction(() -> WardOccupancyDialog.show(wardService, window()));
     }
 
     private void switchTable(String tableName) {

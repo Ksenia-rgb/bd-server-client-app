@@ -36,7 +36,7 @@ public class PatientDialogFactory {
     }
 
     private static void applyStyles(DialogPane pane) {
-        URL css = MainApplication.class.getResource("/bd/client/app/styles.css");
+        URL css = PatientDialogFactory.class.getResource("/bd/client/app/styles.css");
         if (css != null) {
             pane.getStylesheets().add(css.toExternalForm());
         }

@@ -161,11 +161,11 @@ public class XlsxExporter implements TableExporter {
         return name;
     }
 
-    private String formatName(String tableName) {
+    private static String formatName(String tableName) {
         return tableName.substring(0, 1).toUpperCase() + tableName.substring(1);
     }
 
-    private String formatField(String field) {
+    private static String formatField(String field) {
         return formatName(field).replace('_', ' ');
     }
 }

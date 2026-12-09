@@ -37,7 +37,7 @@ public class AddEditDialogFactory {
     }
 
     private static void applyStyles(DialogPane pane) {
-        URL css = MainApplication.class.getResource("/bd/client/app/styles.css");
+        URL css = AddEditDialogFactory.class.getResource("/bd/client/app/styles.css");
         if (css != null) {
             pane.getStylesheets().add(css.toExternalForm());
         }

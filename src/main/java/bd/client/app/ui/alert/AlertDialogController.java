@@ -15,6 +15,7 @@ public class AlertDialogController {
     public enum Kind {
         ERROR("/bd/client/app/images/error.png"),
         WARNING("/bd/client/app/images/warn.png"),
+        INFO("/bd/client/app/images/info.png"),
         CONFIRM("/bd/client/app/images/confirm.png");
 
         private final String path;
