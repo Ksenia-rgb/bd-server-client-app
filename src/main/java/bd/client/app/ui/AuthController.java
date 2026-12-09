@@ -4,12 +4,9 @@ import bd.client.app.MainApplication;
 import bd.client.app.exceptions.AuthException;
 import bd.client.app.model.UserSession;
 import bd.client.app.service.AuthService;
-import javafx.animation.PauseTransition;
-import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

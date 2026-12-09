@@ -4,14 +4,11 @@ import bd.client.app.exceptions.BusinessException;
 import bd.client.app.exceptions.DataAccessException;
 import bd.client.app.exceptions.ValidationException;
 import bd.client.app.model.*;
-import bd.client.app.service.DiagnosisService;
-import bd.client.app.service.MetadataService;
-import bd.client.app.service.TableDataService;
-import bd.client.app.service.WardService;
-import bd.client.app.ui.addedit.AddEditDialogController;
+import bd.client.app.service.*;
 import bd.client.app.ui.addedit.AddEditDialogFactory;
 import bd.client.app.ui.alert.AlertDialogController;
 import bd.client.app.ui.alert.AlertDialogFactory;
+import bd.client.app.ui.export.ExportDialogFactory;
 import bd.client.app.ui.patient.PatientDialogFactory;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,10 +16,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import javafx.stage.Window;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -62,15 +62,18 @@ public class MainPageController {
     private final TableDataService tableDataService;
     private final DiagnosisService diagnosisService;
     private final WardService wardService;
+    private final ReportService reportService;
 
     private static final Logger log = LoggerFactory.getLogger(MainPageController.class);
 
-    public MainPageController(UserSession session, MetadataService ms, TableDataService ts, DiagnosisService ds, WardService ws) {
+    public MainPageController(UserSession session, MetadataService ms, TableDataService ts,
+                              DiagnosisService ds, WardService ws, ReportService rs) {
         this.userSession = session;
         this.metadataService = ms;
         this.tableDataService = ts;
         this.wardService = ws;
         this.diagnosisService = ds;
+        this.reportService = rs;
     }
 
     @FXML
@@ -108,9 +111,6 @@ public class MainPageController {
             btnDelete.disableProperty().bind(
                     Bindings.isEmpty(tableView.getSelectionModel().getSelectedItems()));
             btnRefresh.disableProperty().bind(
-                    Bindings.isEmpty(tableView.getColumns())
-            );
-            btnMore.disableProperty().bind(
                     Bindings.isEmpty(tableView.getColumns())
             );
         } catch (Exception e) {
@@ -200,6 +200,31 @@ public class MainPageController {
         handleAction(() -> loadPage(currentTable, currentPage));
     }
 
+    @FXML
+    public void onBtnExport() {
+        handleAction(() -> {
+            ExportData exportData = ExportDialogFactory.show(metadataService, reportService);
+            if (exportData == null) {
+                return;
+            }
+
+            FileChooser fc = new FileChooser();
+            fc.setTitle("Export");
+            fc.setInitialFileName("report-" + LocalDate.now() + "." + exportData.format());
+            fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("Format files", "*." + exportData.format()));
+
+            File file = fc.showSaveDialog(window());
+            if (file == null) {
+                return;
+            }
+            reportService.exportTable(exportData, file.toPath());
+        });
+    }
+
+    @FXML
+    public void onBtnDiagram() {
+    }
+
     private void switchTable(String tableName) {
         handleAction(() -> loadPage(tableName, 1));
     }
@@ -261,7 +286,6 @@ public class MainPageController {
         btnUpdate.setDisable(value);
         btnDelete.setDisable(value);
         btnRefresh.setDisable(value);
-        btnMore.setDisable(value);
     }
 
     private String formatName(String tableName) {

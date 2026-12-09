@@ -14,13 +14,18 @@ import java.util.stream.Collectors;
 
 public class TableDataDao {
     public static List<Map<String, Object>> findAll(Connection connection, String tableName, int offset, int limit) {
-        String sql = "SELECT * FROM " + tableName + " ORDER BY id OFFSET ? LIMIT ?";
+        String sql = "SELECT * FROM " + tableName + " ORDER BY id OFFSET ?";
+        if (limit > 0) {
+            sql = sql + " LIMIT ?";
+        }
 
         List<Map<String, Object>> list = new ArrayList<>();
         try {
             PreparedStatement statement = connection.prepareStatement(sql);
             statement.setInt(1, offset);
-            statement.setInt(2, limit);
+            if (limit > 0) {
+                statement.setInt(2, limit);
+            }
             try (ResultSet res = statement.executeQuery()) {
                 while (res.next()) {
                     list.add(map(res));

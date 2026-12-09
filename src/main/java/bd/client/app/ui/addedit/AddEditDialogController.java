@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class AddEditDialogController {
-    public void showEditDialog(MetadataService metadataService, Dialog<Map<String, Object>> dialog,
+    public void init(MetadataService metadataService, Dialog<Map<String, Object>> dialog,
                                               String tableName, Map<String, Object> initial, boolean isEdit) {
         if (metadataService == null) {
             throw new ValidationException("Metadata service was not initialized");

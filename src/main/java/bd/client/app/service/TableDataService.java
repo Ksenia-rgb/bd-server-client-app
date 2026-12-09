@@ -19,10 +19,10 @@ public class TableDataService {
     private final ConnectionManager connectionManager;
     private final MetadataService metadataService;
 
-    public TableDataService(MetadataService service, UserSession session) {
-        this.metadataService = service;
+    public TableDataService(UserSession session, MetadataService metadataService) {
         this.session = session;
         this.connectionManager = session.connectionManager();
+        this.metadataService = metadataService;
     }
 
     public Page<Map<String, Object>> getPage(String tableName, int page, int pageSize) {

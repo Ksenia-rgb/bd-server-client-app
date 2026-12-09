@@ -33,7 +33,7 @@ public class AlertDialogFactory {
             DialogPane pane = loader.load();
 
             AlertDialogController controller = loader.getController();
-            controller.configure(kind, title, message);
+            controller.init(kind, title, message);
 
             applyStyles(pane);
             pane.getStyleClass().add("app-dialog");

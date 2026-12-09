@@ -64,8 +64,8 @@
 
         <MenuButton fx:id="btnMore" text="More">
             <items>
-                <MenuItem text="Export CSV"/>
-                <MenuItem text="View wards graph"/>
+                <MenuItem text="Export" onAction="#onBtnExport"/>
+                <MenuItem text="Diagram" onAction="#onBtnDiagram"/>
             </items>
         </MenuButton>
     </HBox>

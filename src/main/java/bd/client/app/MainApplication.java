@@ -2,10 +2,7 @@ package bd.client.app;
 
 import bd.client.app.infrastructure.ConnectionManager;
 import bd.client.app.model.UserSession;
-import bd.client.app.service.DiagnosisService;
-import bd.client.app.service.MetadataService;
-import bd.client.app.service.TableDataService;
-import bd.client.app.service.WardService;
+import bd.client.app.service.*;
 import bd.client.app.ui.AuthController;
 import bd.client.app.ui.MainPageController;
 import javafx.application.Application;
@@ -48,10 +45,12 @@ public class MainApplication extends Application {
             loader.setControllerFactory(cl -> {
                 if (cl == MainPageController.class) {
                     MetadataService metadataService = new MetadataService(session);
-                    TableDataService tableDataService = new TableDataService(metadataService, session);
+                    TableDataService tableDataService = new TableDataService(session, metadataService);
                     DiagnosisService diagnosisService = new DiagnosisService(session);
                     WardService wardService = new WardService(session);
-                    return new MainPageController(session, metadataService, tableDataService, diagnosisService, wardService);
+                    ReportService reportService = new ReportService(session, metadataService);
+                    return new MainPageController(session, metadataService, tableDataService,
+                            diagnosisService, wardService, reportService);
                 }
                 return null;
             });

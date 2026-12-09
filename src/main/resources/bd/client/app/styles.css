@@ -318,3 +318,102 @@
     -fx-border-width: 2 0 0 0;
     -fx-padding: 0;
 }
+
+.list-view {
+    -fx-background-color: -color-white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 2;
+}
+
+.list-view:focused {
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.2), 3, 0, 0, 0);
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text;
+    -fx-padding: 8 12;
+    -fx-border-width: 0;
+    -fx-background-radius: 2;
+    -fx-border-radius: 2;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: -color-panel;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: -color-selected;
+    -fx-text-fill: -color-text;
+}
+
+.list-cell:filled:selected:hover {
+    -fx-background-color: derive(-color-selected, -5%);
+}
+
+.list-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.list-view .placeholder .label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 12px;
+}
+
+.list-view .scroll-bar:vertical,
+.list-view .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.list-view .scroll-bar .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 6;
+}
+.list-view .scroll-bar .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.list-view .scroll-bar .increment-button,
+.list-view .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.list-view .scroll-bar .increment-arrow,
+.list-view .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+.list-view .corner {
+    -fx-background-color: transparent;
+}
+
+.list-cell .check-box {
+    -fx-padding: 0 6 0 0;
+    -fx-text-fill: -color-text;
+}
+.list-cell .check-box > .box {
+    -fx-background-color: -color-white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 2;
+}
+.list-cell .check-box:selected > .box {
+    -fx-background-color: -color-primary;
+    -fx-border-color: -color-primary;
+}
+.list-cell .check-box:selected > .box > .mark {
+    -fx-background-color: white;
+}
+.list-cell .check-box:focused > .box {
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.2), 3, 0, 0, 0);
+}

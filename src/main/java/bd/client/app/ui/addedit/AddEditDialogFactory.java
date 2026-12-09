@@ -24,7 +24,7 @@ public class AddEditDialogFactory {
             dialog.getDialogPane().setContent(content);
             applyStyles(dialog.getDialogPane());
 
-            controller.showEditDialog(metadataService, dialog, tableName, initial, isEdit);
+            controller.init(metadataService, dialog, tableName, initial, isEdit);
 
             return dialog.showAndWait().orElse(null);
         } catch (IOException e) {

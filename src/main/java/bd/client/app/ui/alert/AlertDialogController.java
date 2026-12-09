@@ -8,9 +8,9 @@ import javafx.scene.image.ImageView;
 import java.net.URL;
 
 public class AlertDialogController {
-    @FXML public ImageView imgIcon;
-    @FXML public Label lblTitle;
-    @FXML public Label lblMessage;
+    @FXML private ImageView imgIcon;
+    @FXML private Label lblTitle;
+    @FXML private Label lblMessage;
 
     public enum Kind {
         ERROR("/bd/client/app/images/error.png"),
@@ -28,7 +28,7 @@ public class AlertDialogController {
         }
     }
 
-    public void configure(Kind kind, String title, String message) {
+    public void init(Kind kind, String title, String message) {
         URL url = getClass().getResource(kind.path());
         if (url != null) {
             Image image = new Image(url.toExternalForm(), 48, 48, true, true);

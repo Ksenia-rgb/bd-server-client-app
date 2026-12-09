@@ -10,6 +10,7 @@ module bd.clent.app {
     requires org.slf4j;
     requires javafx.graphics;
     requires java.base;
+    requires javafx.base;
     // requires org.apache.poi.poi;
 
     opens bd.client.app to javafx.fxml;
@@ -18,4 +19,5 @@ module bd.clent.app {
     opens bd.client.app.ui.alert to javafx.fxml;
     opens bd.client.app.ui.patient to javafx.fxml;
     opens bd.client.app.ui.addedit to javafx.fxml;
+    opens bd.client.app.ui.export to javafx.fxml;
 }
