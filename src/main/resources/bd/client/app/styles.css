@@ -170,7 +170,7 @@
     -fx-border-width: 0;
 }
 .table-view .column-header .label {
-    -fx-alignment: CENTER_RIGHT;
+    -fx-alignment: CENTER_LEFT;
     -fx-text-fill: -color-text;
     -fx-font-weight: bold;
     -fx-font-size: 12px;
