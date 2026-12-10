@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<DialogPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="bd.client.app.ui.export.ExportDialogController"
+            prefWidth="560" minHeight="480" styleClass="app-dialog">
+
+    <content>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefViewportHeight="400">
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
+
+                <Label text="Export report" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2" styleClass="app-title"/>
+                <Label text="Select tables and format" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2" styleClass="muted"/>
+                <Separator GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+                <Label text="Tables" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ListView fx:id="lvTable" GridPane.rowIndex="3" GridPane.columnIndex="1" prefHeight="150"/>
+
+                <Label text="Format" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbFormat" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+        </ScrollPane>
+    </content>
+</DialogPane>

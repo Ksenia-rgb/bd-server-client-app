@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<DialogPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="bd.client.app.ui.patient.PatientDialogController"
+            prefWidth="560" minHeight="480" styleClass="app-dialog">
+
+    <content>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefViewportHeight="400">
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <padding><Insets top="16" right="16" bottom="8" left="16"/></padding>
+
+                <Label fx:id="lblHeader" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2" styleClass="app-title"/>
+                <Label fx:id="lblSubtitle" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.columnSpan="2" styleClass="muted"/>
+                <Separator GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+
+                <Label text="First name" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFirstName" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Last name" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtLastName" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Father name" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtFatherName" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Diagnosis" styleClass="form-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbDiagnosis" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="Ward" styleClass="form-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <VBox spacing="4" GridPane.rowIndex="7" GridPane.columnIndex="1">
+                    <Label fx:id="lblWardHint" text="Select diagnosis" styleClass="muted"/>
+                    <TableView fx:id="tblWards" prefHeight="180" visible="false" managed="false">
+                        <columns>
+                            <TableColumn fx:id="colWardName" text="Ward" prefWidth="180"/>
+                            <TableColumn fx:id="colWardFree" text="Free" prefWidth="90"/>
+                            <TableColumn fx:id="colWardTotal" text="Max count" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+                    <Label fx:id="lblNoWards" styleClass="error" visible="false" wrapText="true" maxWidth="Infinity"/>
+                </VBox>
+            </GridPane>
+        </ScrollPane>
+    </content>
+</DialogPane>
